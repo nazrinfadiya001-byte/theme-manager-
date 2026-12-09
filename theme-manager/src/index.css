@@ -1,0 +1,195 @@
+@import url("https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap");
+@import "tailwindcss";
+
+:root {
+  font-family: "Inter", sans-serif;
+  color-scheme: light;
+
+  --background: #f5f7fb;
+  --surface: #ffffff;
+  --soft: #f1f3f9;
+  --hover: #eef1f8;
+  --text: #172033;
+  --muted: #6b7280;
+  --border: #e5e7ef;
+
+  --accent: #6366f1;
+  --accent-soft: #eef2ff;
+  --accent-contrast: #ffffff;
+}
+
+:root[data-theme="dark"] {
+  color-scheme: dark;
+  --background: #0c1220;
+  --surface: #131c2e;
+  --soft: #1a263b;
+  --hover: #202d43;
+  --text: #f1f5f9;
+  --muted: #9aa8bd;
+  --border: #29364b;
+
+  --accent: #818cf8;
+  --accent-soft: #252b50;
+  --accent-contrast: #101426;
+}
+
+:root[data-theme="neon-green"] {
+  color-scheme: dark;
+  --background: #07110a;
+  --surface: #0e1b12;
+  --soft: #15291a;
+  --hover: #1c3622;
+  --text: #eaffea;
+  --muted: #a2c5a5;
+  --border: #294b30;
+
+  --accent: #39ff14;
+  --accent-soft: #17351a;
+  --accent-contrast: #07110a;
+}
+
+:root[data-theme="blue"] {
+  color-scheme: dark;
+  --background: #081426;
+  --surface: #10213a;
+  --soft: #172d4b;
+  --hover: #1d385b;
+  --text: #eaf3ff;
+  --muted: #a3bad6;
+  --border: #294665;
+
+  --accent: #3b82f6;
+  --accent-soft: #172f53;
+  --accent-contrast: #ffffff;
+}
+
+:root[data-theme="red"] {
+  color-scheme: dark;
+  --background: #1a0b0d;
+  --surface: #291215;
+  --soft: #35191d;
+  --hover: #482126;
+  --text: #fff0f1;
+  --muted: #d0a5aa;
+  --border: #583038;
+
+  --accent: #ef4444;
+  --accent-soft: #451b21;
+  --accent-contrast: #ffffff;
+}
+
+:root[data-theme="pink"] {
+  color-scheme: dark;
+  --background: #1b0b18;
+  --surface: #2a1226;
+  --soft: #391a33;
+  --hover: #4a2242;
+  --text: #fff0fb;
+  --muted: #d1a6c7;
+  --border: #59304f;
+
+  --accent: #ec4899;
+  --accent-soft: #481d3b;
+  --accent-contrast: #ffffff;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  min-width: 320px;
+  background: var(--background);
+  color: var(--text);
+  transition: background-color 200ms ease, color 200ms ease;
+}
+
+button,
+input {
+  font: inherit;
+}
+
+button {
+  cursor: pointer;
+}
+
+/* Shared theme-aware controls */
+.theme-card {
+  width: 100%;
+  border: 1px solid var(--border);
+  border-radius: 18px;
+  padding: 18px;
+  background: var(--surface);
+  color: var(--text);
+  text-align: left;
+  transition: border-color 180ms ease, background-color 180ms ease,
+    transform 180ms ease;
+}
+
+.theme-card:hover {
+  background: var(--hover);
+  transform: translateY(-2px);
+}
+
+.theme-card-selected {
+  border-color: var(--accent);
+  box-shadow: 0 0 0 2px var(--accent-soft);
+}
+
+.theme-preview {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+  height: 58px;
+  padding: 12px;
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  background: var(--background);
+}
+
+.theme-preview span {
+  display: block;
+  height: 10px;
+  flex: 1;
+  border-radius: 999px;
+  background: var(--border);
+}
+
+.theme-preview span:first-child {
+  flex: 0 0 34px;
+  height: 34px;
+}
+
+.theme-color-dot {
+  display: grid;
+  width: 28px;
+  height: 28px;
+  flex: 0 0 28px;
+  place-items: center;
+  border-radius: 50%;
+  color: var(--accent-contrast);
+}
+
+/* Use these classes instead of hard-coded indigo colors */
+.theme-primary-button {
+  border: 0;
+  border-radius: 12px;
+  background: var(--accent);
+  color: var(--accent-contrast);
+  padding: 11px 18px;
+  font-weight: 600;
+}
+
+.theme-primary-button:hover {
+  filter: brightness(0.94);
+}
+
+.theme-accent-icon {
+  color: var(--accent);
+}
+
+.theme-accent-surface {
+  background: var(--accent-soft);
+  color: var(--accent);
+}
